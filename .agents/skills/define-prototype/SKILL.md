@@ -27,3 +27,7 @@ Vor dem Wechsel zur Architektur Kontext/Nutzen, Prozessgrenzen/Rollen, Gesamtumf
 Studierende lesen beide Dateien selbst und stimmen wesentliche Entscheidungen mit der Gruppe ab. Bei Updates Auswirkungen auf Architektur, Verträge und Systeme benennen. Nächster Schritt: plan-solution-architecture, im gleichen E2E-Planungschat möglich.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Prototype Brief und Abweichungsnachweis selbst lesen lassen; bei hinreichend geklärtem Bauauftrag zuerst Kapitel 3 lesen, danach plan-solution-architecture im selben E2E-Planungschat.

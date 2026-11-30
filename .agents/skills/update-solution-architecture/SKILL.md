@@ -11,3 +11,5 @@ Stimme fachliche Vertragsänderungen mit den betroffenen Verantwortlichen ab. Ä
 Prüfe die betroffenen Szenarien und lasse wesentliche Architekturänderungen gezielt unabhängig reviewen. Bestehende Release-Manifeste als historische Nachweise nicht nachträglich umschreiben.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+System-PRDs, Design, interne Systemarchitektur und Anwendung nicht hier ändern. Auswirkungen mit Dokument-/Vertragsrevisionen als konkrete Aufträge an die zuständigen System-Planungschats übergeben; diese lesen die aktualisierten E2E-Quellen. Zum passenden Moodle-Schritt gemäss Kapitelzuordnung führen.

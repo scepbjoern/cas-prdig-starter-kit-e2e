@@ -27,6 +27,10 @@ Zeige Fortschritt, Speicherstand und offene Punkte gemäss Dialogregel. Studiere
 
 ## Review und nächste Schritte
 Prüfe vor getrennter Systemarbeit insbesondere klare Systemaufträge, benötigte gemeinsame Verträge, Datenverantwortung und relevante Fehlerfälle. Restfragen konkret einordnen; Entwurf nicht als freigegebene Vertragsgrundlage ausgeben.
-Lasse Architektur samt Verträgen in einem frischen unabhängigen Kontext mit review-architecture prüfen; keinen Erstellungsdialog mitgeben. Der Autor bearbeitet Befunde mit integrate-architecture-review. Danach System-Einrichtung und create-prd. Gemeinsame Aufgaben gehören als führende Issues ins E2E-Repo, keine doppelte Feature-Statusliste.
+Lasse Architektur samt Verträgen in einem frischen unabhängigen Kontext mit review-architecture prüfen; keinen Erstellungsdialog mitgeben. Der Autor bearbeitet Befunde mit integrate-architecture-review. Nach fachlicher Bestätigung übergib die System-Einrichtung und create-prd ausdrücklich an neue beziehungsweise vorhandene System-Planungschats im gemeinsamen Codex-Projekt. Systemname/ID, Verantwortung, Zielrepo und erreichbare E2E-Quellen nennen; hier kein System-PRD erstellen oder anbieten. Gemeinsame Aufgaben gehören als führende Issues ins E2E-Repo, keine doppelte Feature-Statusliste.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Gespeicherte Dokumente nach 3.3 selbst lesen lassen; dann Kapitel 3.4 und neuer unabhängiger E2E-Reviewchat. Integration nach 3.5 hier beim Autor; erst nach fachlicher Bestätigung Übergabe nach 4/9.3 an Systemchats.

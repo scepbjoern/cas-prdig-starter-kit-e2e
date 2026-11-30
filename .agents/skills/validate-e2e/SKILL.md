@@ -12,3 +12,9 @@ Dokumentiere erwartete und beobachtete Ergebnisse, Stände und Belege in evidenc
 Lege den durchgängigen Ablauf zur Gruppenabnahme vor. Erteile sie niemals selbst. finish-release erst mit tatsächlich belegten Abnahmen und passendem Prüfstand.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+Korrekturen hier bleiben auf die E2E-Unterlagen und Prüfmittel im Auftrag begrenzt. Änderungen an Systemplanung oder Systemcode als gezielte Befunde an den zuständigen Systemchat übergeben; nicht selbst die Systemrolle übernehmen.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Kapitel 8: tatsächliche durchgängige Ergebnisse zur Gruppenabnahme vorlegen. Systembefunde an zuständige Systemchats geben. finish-release erst bei passendem Prüf-/Abnahmestand und Auftrag.

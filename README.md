@@ -22,3 +22,5 @@ Siehe [Multi-Repo-Anleitung](docs/MULTI-REPO.md). tools/solution.mjs prüft das 
 Dies ist eine erste Kursfassung. Den tatsächlich erprobten Umfang und die noch ausstehende Erprobung vor dem Hackathon nennt [VALIDATION.md](VALIDATION.md).
 
 [Modellwahl und Denkstufen](docs/course/MODEL-POLICY.md) · [Werkzeuge und Übergaben](docs/course/TOOLS.md). Für neue GitHub-Aufträge steht eine passende Issue-Vorlage bereit.
+
+Die [Moodle-Anleitung](https://moodle.zhaw.ch/mod/page/view.php?id=2193026) führt durch die Arbeitsschritte. Lest vor dem nächsten Schritt das vom Agenten genannte Kapitel und beachtet den Zielchat. Die Kapitelzuordnung steht im [PIV-Workflow](docs/course/PIV-WORKFLOW.md).
