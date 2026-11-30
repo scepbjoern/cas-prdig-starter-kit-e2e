@@ -18,3 +18,5 @@ Korrekturen hier bleiben auf die E2E-Unterlagen und Prüfmittel im Auftrag begre
 ## Moodle-Übergabe
 
 Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Kapitel 8: tatsächliche durchgängige Ergebnisse zur Gruppenabnahme vorlegen. Systembefunde an zuständige Systemchats geben. finish-release erst bei passendem Prüf-/Abnahmestand und Auftrag.
+
+Eigene Testressourcen und Systemänderungen gemäss docs/course/LOCAL-RESOURCES.md erfassen und entbehrliche Reste bereinigen; bewusst weiterlaufende Dienste mit Stoppweg übergeben.
