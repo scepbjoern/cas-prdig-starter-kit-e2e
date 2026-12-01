@@ -1,22 +1,38 @@
 ---
 name: validate-e2e
-description: "Prüft vereinbarte durchgängige Szenarien über konkret festgehaltene Systemstände und bereitet die Gruppenabnahme vor."
+description: "Bereitet den Systemverbund aus vorhandenen Systemständen vor, prüft durchgängige Szenarien und führt zur menschlichen Gruppenabnahme."
 ---
 
 # validate-e2e
 
+## 1 Auftrag und Stand aufnehmen
 
-Lies Prototype Brief, E2E-Szenarien, Verträge, Testdaten und solution.json. Verifiziere die tatsächlich gestarteten Commits, Ports und Bereitschaft; keine stillen Updates oder Datenresets.
-Führe die vereinbarten Normal- und relevanten Fehlerfälle über die beteiligten Systeme aus. Wähle passende Kombination aus API-/Vertragstests, Playwright und Computer Use; benenne nicht verfügbare Prüfmittel und tatsächlich nicht ausgeführte Checks.
-Dokumentiere erwartete und beobachtete Ergebnisse, Stände und Belege in evidence/ nach TEST-EVIDENCE.md. Korrigiere innerhalb des Auftrags oder erstelle gezielte führende Issues für betroffene Systeme; nach Änderungen passende Nachtests.
-Lege den durchgängigen Ablauf zur Gruppenabnahme vor. Erteile sie niemals selbst. finish-release erst mit tatsächlich belegten Abnahmen und passendem Prüfstand.
+Der Aufruf allein beauftragt Vorbereitung und E2E-Prüfung der vereinbarten Ausbaustufe im bisherigen E2E-Planungschat. Lies README/AGENTS, Prototype Brief, Solution Architecture, Verträge, E2E-Szenarien, Testdaten, solution.json sowie erreichbare Systemanleitungen, Prüfnachweise und relevante Issues. Ermittle aktuelle Phase, Zielumgebung und vorgesehene Systemstände. Vorhandene Entscheidungen übernehmen; nur fehlende fachliche Auswahl, Zugriffe oder nicht ableitbare Angaben gezielt klären. Keine erneute Gesamtplanung oder zusätzliche Promptvorlage verlangen.
 
-Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+## 2 Verbund vorbereiten und starten
 
-Korrekturen hier bleiben auf die E2E-Unterlagen und Prüfmittel im Auftrag begrenzt. Änderungen an Systemplanung oder Systemcode als gezielte Befunde an den zuständigen Systemchat übergeben; nicht selbst die Systemrolle übernehmen.
+Folge docs/MULTI-REPO.md. Gleiche tatsächlich auf GitHub verfügbare Systemstände mit lokalen Arbeitskopien und vorhandenen Prüfnachweisen ab; halte die gewählte Kombination fest. Erhalte lokale und fremde Arbeit, keine stillen Versionswechsel. Fehlende Integrationsarbeitskopien beziehen und benötigte Einrichtung nach den gespeicherten Systemanleitungen ausführen; laufende Entwicklungsarbeitskopien bei Bedarf durch getrennte Integrationskopien schützen. Keine Systeminitialisierung mit init-project oder neue Systemimplementierung.
 
-## Moodle-Übergabe
+Führe die E2E-Startkonfiguration anhand echter Repository-Adressen, Pfade, Befehle, Konfiguration, Abhängigkeiten, Testdaten und Bereitschaft nach. Unbekanntes nicht erfinden. Native/externe Dienste samt Start-/Stoppweg und benötigten Deployments ausdrücklich berücksichtigen; ein beendeter Starthelfer ist kein beendeter Dienst. Prüfe, ob der vorhandene Starter diese Betriebsform unterstützt; nutze sonst dokumentierte Systemhelfer und passende E2E-Prüfmittel. Keine stillschweigende Docker-Alternative. Bestehende Dienste zuordnen statt duplizieren oder fremde Prozesse stoppen; keinen Datenreset als normalen Start ausführen.
 
-Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Kapitel 8: tatsächliche durchgängige Ergebnisse zur Gruppenabnahme vorlegen. Systembefunde an zuständige Systemchats geben. finish-release erst bei passendem Prüf-/Abnahmestand und Auftrag.
+Starte den vereinbarten Verbund tatsächlich und prüfe Identität, Version und Bereitschaft aller beteiligten Dienste. Änderungen an E2E-Konfiguration/Prüfmitteln liegen in dieser Rolle. Fachliche Vertragskonflikte mit update-solution-architecture klären; Systemkorrekturen gemäss Abschnitt 3 übergeben. Bereits beauftragte Vorbereitung ohne erneutes «weiter» ausführen.
 
-Eigene Testressourcen und Systemänderungen gemäss docs/course/LOCAL-RESOURCES.md erfassen und entbehrliche Reste bereinigen; bewusst weiterlaufende Dienste mit Stoppweg übergeben.
+## 3 Durchstich, Nachtests und Befunde
+
+Beim ersten Durchlauf mit dem vereinbarten zentralen fachlichen Szenario beginnen; bei unklarer Auswahl gezielt klären. Nach Erfolg die weiteren vereinbarten Normal- und relevanten Fehlerfälle prüfen. Bei Wiederaufnahme passende Nachtests statt unverändertem Pflichtneustart. Nutze API-/Vertragstests, Playwright oder Computer Use passend zum Ablauf; Bereitschaft allein ist kein fachlicher Nachweis.
+
+Dokumentiere erwartete/beobachtete Ergebnisse, tatsächlich geprüfte Commits, Vertrags-/Testdatenstand, Umgebung und Belege in evidence/ nach TEST-EVIDENCE.md. Bewusst geplante Mocks von vorübergehenden Partnerersatzdiensten unterscheiden; damit nicht geprüfte echte Übergänge offen ausweisen. Nicht ausgeführte Prüfungen und Blockaden ehrlich benennen.
+
+Korrigiere E2E-Unterlagen und Prüfmittel im Auftrag. Für Systemfehler gezielten führenden Befund/Issue mit Szenario, Erwartung, Beobachtung und Revision an den zuständigen System-Implementierungschat übergeben; Plan-/Vertragsänderungen zuerst zum zuständigen Planungschat. Keine Systemplanung oder Systemcode hier ändern. Einen kopierbaren Übergabeauftrag und nötige Rückmeldung zum neuen gesicherten Stand nennen, danach betroffene Nachtests. Keine automatische Synchronisation fremder Chats behaupten.
+
+## 4 Menschliche Prüfung und Wiederholung auf weiteren Geräten
+
+Nenne den konkreten Einstieg (bei GUI URL), Rollen/Testdaten, Schritte und erwarteten Ergebnisse für die Gruppenprüfung. Erkläre, was funktioniert und was jetzt vom Menschen gebraucht wird: Ablauf selbst ausprobieren, fachliche Entscheidung oder einen konkreten Fehlerauftrag übergeben. Keine fachliche Abnahme erfinden; vorhandene Zustimmung nur für den tatsächlich bestätigten Umfang/Stand übernehmen.
+
+Empfiehl, denselben gesicherten Gesamtstand mit derselben dokumentierten Vorgehensweise auf allen vorgesehenen Gruppencomputern zu prüfen, insbesondere als Pitch-Reserve. Betriebssystemspezifische Befehle und lokale Konfiguration berücksichtigen, getrennte lokale Testdaten verwenden. Pro Gerät Umgebung/Ergebnis und offene Grenzen festhalten; keinen Erfolg auf unerreichbaren Geräten behaupten. Fehlender Zweitgerätetest bleibt ein benannter offener Nachweis, keine pauschale Blockade des ersten lokalen Durchstichs.
+
+## 5 Sichern und übergeben
+
+Eigene Ergebnisänderungen passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote prüfen (Skill commit). Eigene Nebenressourcen/Systemänderungen nach docs/course/LOCAL-RESOURCES.md erfassen und entbehrliche Reste bereinigen; bewusst laufende Dienste mit gezieltem Stoppweg übergeben.
+
+Nutze die Kapitelzuordnung in docs/course/PIV-WORKFLOW.md: Kapitel 8.3 bei Fehlerübergabe, 8.4 zur menschlichen Prüfung und Gerätewiederholung; erst bei passendem Prüf-/Abnahmestand und Auftrag 8.5 mit finish-release. Noch kein automatischer Releaseabschluss. Bleibt ein Schritt blockiert, nenne konkrete fehlende Voraussetzung und Zuständigkeit statt nur «Integration offen».
