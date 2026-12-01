@@ -15,6 +15,8 @@ Folge docs/MULTI-REPO.md. Gleiche tatsächlich auf GitHub verfügbare Systemstä
 
 Führe die E2E-Startkonfiguration anhand echter Repository-Adressen, Pfade, Befehle, Konfiguration, Abhängigkeiten, Testdaten und Bereitschaft nach. Unbekanntes nicht erfinden. Native/externe Dienste samt Start-/Stoppweg und benötigten Deployments ausdrücklich berücksichtigen; ein beendeter Starthelfer ist kein beendeter Dienst. Prüfe, ob der vorhandene Starter diese Betriebsform unterstützt; nutze sonst dokumentierte Systemhelfer und passende E2E-Prüfmittel. Keine stillschweigende Docker-Alternative. Bestehende Dienste zuordnen statt duplizieren oder fremde Prozesse stoppen; keinen Datenreset als normalen Start ausführen.
 
+Bei nativem Camunda unter Windows vor dem Erststart PROFILE.md und FIREWALL.md unter profiles/camunda-8-run/ im Workflow-System lesen (Kursquelle: https://github.com/scepbjoern/cas-prdig-starter-kit-system/tree/main/profiles/camunda-8-run). Zentrale Regel auch auf vorhandene abweichende Startanleitungen anwenden: lokaler Gesamtverbund pro Gerät, Hinweis zur verweigerten Windows-Netzwerkfreigabe unmittelbar vor dem Start; bestehende Freigaben nur lesend prüfen und separat administrativ klären. Keine Regeländerung aus dem E2E-Testauftrag ableiten.
+
 Starte den vereinbarten Verbund tatsächlich und prüfe Identität, Version und Bereitschaft aller beteiligten Dienste. Änderungen an E2E-Konfiguration/Prüfmitteln liegen in dieser Rolle. Fachliche Vertragskonflikte mit update-solution-architecture klären; Systemkorrekturen gemäss Abschnitt 3 übergeben. Bereits beauftragte Vorbereitung ohne erneutes «weiter» ausführen.
 
 ## 3 Durchstich, Nachtests und Befunde
