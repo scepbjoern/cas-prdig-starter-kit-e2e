@@ -2,7 +2,7 @@
 
 Die Gruppe vereinbart System-IDs und feste Ports früh in der Solution Architecture. Das E2E-Projekt enthält solution.json; die Agents tragen echte Repository-Adressen, lokale Pfade, Startbefehle, Abhängigkeiten und Health-Pfade ein. Jeder Health-Endpunkt gibt JSON mit seiner systemId zurück.
 
-## Getrennte Vorgänge
+## Werkzeuge und getrennte Vorgänge
 
 | Vorgang | Wirkung |
 | --- | --- |
@@ -15,7 +15,7 @@ Die Gruppe vereinbart System-IDs und feste Ports früh in der Solution Architect
 | Datenreset | Nur ausdrücklich und separat nach Systemanleitung; niemals beim normalen Start |
 
 Vorhandene Checkouts werden beim Download nicht verändert. Ein falscher Commit wird bei check/start gemeldet; der Agent klärt den gewünschten Stand und erhält lokale Arbeit. Ein Downloadfehler lässt den unvollständigen Checkout zur Diagnose stehen, statt ihn automatisch zu löschen.
-Der Starter führt kein git pull, keine Installation, Migration oder Datenlöschung aus. Startbefehle sind Programm plus Argumente, ohne Shell. Beim Webprofil wird Node direkt verwendet. Vertrauliche Umgebungswerte gehören nicht ins Manifest, sondern in zulässige lokale Konfiguration.
+Das mitgelieferte Werkzeug tools/solution.mjs führt kein git pull, keine Installation, Migration oder Datenlöschung aus. Ein projektspezifischer Starter kann dokumentierte Vorbereitungsschritte bewusst orchestrieren; Änderungen an bestehenden Beständen bleiben getrennt und auftragsgebunden. Startbefehle sind Programm plus Argumente, ohne Shell. Beim Webprofil wird Node direkt verwendet. Vertrauliche Umgebungswerte gehören nicht ins Manifest, sondern in zulässige lokale Konfiguration.
 
 ## Entwicklung und gemeinsame Ausbaustufen
 
@@ -44,6 +44,31 @@ Ein Entwurfsmanifest mit fehlenden Startbefehlen wird zunächst anhand der Syste
 Der mitgelieferte Starter verwaltet die Einträge in systems: je ein Programm mit weiterlaufendem Prozess und ein HTTP-JSON-Endpunkt mit passender systemId. Zusätzliche Felder wie externalServices steuern ihn nicht. Ein nativer Dienst wie Camunda 8 Run, dessen Starthelfer sich nach dem Start beendet, erfüllt diesen Prozessvertrag nicht automatisch; auch ein erfolgreicher Health-Aufruf ersetzt keinen Versions-/Deploymentnachweis.
 
 Nutze für solche Dienste die vorhandenen dokumentierten Systemhelfer. Halte im E2E-Startablauf Vorbereitung, tatsächliche Dienstbereitschaft, benötigtes BPMN-Deployment, nachfolgende Systemstarts und gezieltes Stoppen fest. Prüfe bereits laufende Dienste und deren Zuordnung. Behaupte nicht, Strg+C im Kursstarter beende separat gestartete Dienste. Erforderliche E2E-Orchestrierung darf im E2E-Repo ergänzt werden; neue Systemadapter oder Systemcode gehören zum zuständigen Systemchat. Kein verdeckter Wechsel auf Docker, keine Firewalländerung oder Datenrücksetzung als ungefragter Ersatz.
+
+## Projektspezifischer Starter für Vorführung und Abnahme
+
+Sobald ein Verbund aus vorhandenen Systemständen vorbereitet wird, erstellt der E2E-Agent **eine ausführbare Starter-Datei im E2E-Repository** oder verwendet eine passende vorhandene weiter. Die Gruppe erhält **einen Startaufruf**, keine Folge einzeln einzufügender Shellbefehle. Der Starter bündelt die tatsächlichen Projektanforderungen; `solution.json` und `tools/solution.mjs` sind dafür Bausteine, kein fertiger Starter für jede Systemkombination. Vorhandene Helfer verwenden, keinen zweiten konkurrierenden Startweg pflegen.
+
+1. **Pfade und Vorprüfung:** Projekt-/Repo-/Konfigurationspfade vom Speicherort der Starter-Datei ableiten, nie vom aktuellen Terminalverzeichnis. Pfade mit Leerzeichen unterstützen. Vor Änderungen Systemstände, tatsächlich gewählte Laufzeiten/Versionen, Hilfsprogramme, Konfiguration, Voraussetzungen und Ports prüfen. Bei erster Abweichung früh mit konkreter Ursache und Abhilfe abbrechen. Fehlgeschlagene externe Programme ebenfalls am Exitcode erkennen; keine nachfolgenden Befehle weiterlaufen lassen.
+2. **Passende Benutzerumgebung:** Betriebssystem und Shell explizit festlegen und dort prüfen. Unter Windows entweder mit Windows PowerShell 5.1 kompatibel bleiben oder über einen dort funktionierenden Einstieg die erforderliche vorhandene PowerShell 7 aufrufen; fehlt diese, verständlich abbrechen. `$PSScriptRoot` und explizite Programmpfade nutzen. `$ErrorActionPreference = 'Stop'` ersetzt in PowerShell 5.1 keine Prüfung von `$LASTEXITCODE`. Unter macOS/Linux gleichwertige Skript-/Modulpfade und Fehlerbehandlung verwenden. Ein Test aus dem Benutzerordner muss ohne vorheriges `cd` funktionieren. Blockiert eine Ausführungsrichtlinie den gewählten Skripttyp, einen unterstützten Einstieg oder die nötige administrative Klärung nennen; keine pauschale Lockerung der Richtlinie.
+3. **Vorführdaten:** Gewählten Fall und zusammenpassende Datenrevision vorbereiten. Frischen Lauf ausdrücklich vom Wiederanlauf mit vorhandenem Bestand unterscheiden, etwa durch klar benannte Modi. Ein frischer Lauf erzeugt einen neuen isolierten Testbestand; vorhandene Bestände erhalten. Beim Wiederanlauf Daten und nötige lokale Dienstgeheimnisse wiederverwenden. Kein stiller Reset oder Austausch eines laufenden Bestands. Nicht isolierbare Änderungen erst klären.
+4. **Dienststart:** Vorhandene Systemhelfer und bestätigte Startreihenfolge nutzen. Nur wenn Camunda beteiligt ist: dessen native Laufzeit starten, Bereitschaft prüfen, passendes BPMN bereitstellen beziehungsweise den vorhandenen passenden Deploymentstand verifizieren, dann die Anwendungsdienste starten. Lokale Dienstgeheimnisse aus der Prozessumgebung beziehen oder für eine frische Probe passend erzeugen und allen Beteiligten konsistent übergeben. Nicht ausgeben oder committen; beim Wiederanlauf keine unbemerkte Rotation. Der lokale Verbund bleibt über Loopback erreichbar und benötigt keine eingehende Firewallfreigabe. Camunda-/Java-Prüfungen gelten nur für diesen Stack.
+5. **Bereitschaft und URLs:** Erst nach erfolgreicher Identitäts-/Bereitschaftsprüfung den Verbund als bereit melden. Alle für Vorführung und Diagnose benötigten URLs gesammelt mit verständlichem Namen anzeigen, einschliesslich separater Oberflächen nativer Dienste. Bei einem Portal-/ERP-/Workflow-Verbund mit Camunda beispielsweise Portal, ERP-Mock, Workflow-Health sowie **Tasklist und Operate als getrennte Links**. Andere Kombinationen nur mit ihren tatsächlich vorhandenen Diensten aufführen.
+6. **Stopp und Fehlerfall:** Einen eindeutigen Stoppaufruf oder geprüften Tastaturweg angeben. Eigene gestartete Prozesse und native Dienste nachvollziehbar zuordnen; beim Stoppen/Fehlerabbruch nur diese beenden, in passender Reihenfolge. Bereits vorher laufende Dienste nicht still übernehmen oder stoppen. Für einen separaten Stoppaufruf lokale Zustandsdaten verwenden und die Prozessidentität erneut prüfen, nicht blind alte PIDs beenden. Native Dienste ausdrücklich über ihre Helfer einbeziehen; das Ende des Launchers oder Strg+C im Node-Starter beendet sie nicht automatisch.
+
+Einmalige Installation und Einrichtung führt der Agent vor der Übergabe aus oder lässt den Starter fehlende Voraussetzungen verständlich melden. Keine ungeprüften Installations-, Firewall- oder globalen Umgebungsänderungen bei jedem Start verstecken. Der E2E-Agent darf diese Orchestrierung im E2E-Repo erstellen; fehlende Systemfunktionen übergibt er an die zuständigen Systemchats.
+
+## Starter prüfen und kurz übergeben
+
+Den tatsächlich dokumentierten Aufruf aus einem beliebigen anderen Arbeitsverzeichnis in der vorgesehenen Benutzerumgebung ausführen, einschliesslich korrekter Laufzeitauflösung und Fehlerabbruch. Nachweise getrennt ausweisen:
+
+| Prüfstufe | Aussage |
+| --- | --- |
+| Vorprüfung | Pfade, Versionen, Systemstände und Voraussetzungen geprüft; noch kein laufender Verbund nachgewiesen |
+| Gemeinsamer Start und Stopp | Alle vorgesehenen Dienste bereit, URLs geprüft und eigene Dienste gezielt beendet; noch keine fachliche Abnahme |
+| Fachlicher Durchstich | Vereinbartes Szenario tatsächlich durchgespielt, Ergebnisse und Grenzen belegt; menschliche Abnahme separat |
+
+Die studentische Kurzanleitung nennt den **einen projektspezifischen Startaufruf**, die fachlichen Schritte mit Rollen/Testdaten/erwarteten Ergebnissen und den **Stoppweg**. Sie erklärt kurz die Wahl zwischen frischem Lauf und Wiederanlauf. Agenten übernehmen die technischen Einzelschritte. Vorführung und spätere Wiederaufnahme mit derselben Datei ermöglichen; keine nur im Chat vorhandene Befehlskette als Startanleitung.
 
 ## Gemeinsamer Stand auf mehreren Geräten
 
