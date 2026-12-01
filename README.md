@@ -25,6 +25,6 @@ Dies ist eine erste Kursfassung. Den tatsächlich erprobten Umfang und die noch 
 
 Die [Moodle-Anleitung](https://moodle.zhaw.ch/mod/page/view.php?id=2193026) führt durch die Arbeitsschritte. Lest vor dem nächsten Schritt das vom Agenten genannte Kapitel und beachtet den Zielchat. Die Kapitelzuordnung steht im [PIV-Workflow](docs/course/PIV-WORKFLOW.md).
 
-Für Vorführung und Gruppenabnahme erstellt validate-e2e einen projektspezifischen ausführbaren Starter mit genau einem Startaufruf und gezieltem Stoppweg; siehe [Multi-Repo-Anleitung](docs/MULTI-REPO.md).
+Für Vorführung und Gruppenabnahme erstellt validate-e2e passende projektspezifische ausführbare Starter für Windows und macOS mit je einem Startaufruf, den benötigten URLs und gezieltem Stoppweg; siehe [Multi-Repo-Anleitung](docs/MULTI-REPO.md).
 
 [Lokale Ressourcen und abschliessende Bereinigung](docs/course/LOCAL-RESOURCES.md): Die Agents führen ein gemeinsames unversioniertes Register pro Projekt und Gerät. Nach Abschluss mit cleanup-project konkrete lokale Bestände prüfen und nach Bestätigung entfernen; GitHub bleibt erhalten.
